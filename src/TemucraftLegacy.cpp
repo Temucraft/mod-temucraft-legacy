@@ -546,9 +546,13 @@ public:
 
     ChatCommandTable GetCommands() const override
     {
+        static ChatCommandTable legacyTable =
+        {
+            { "legacy", HandleLegacy, SEC_PLAYER, Console::No },
+        };
         static ChatCommandTable commandTable =
         {
-            { "temucraft legacy", HandleLegacy, 102650, Console::No },
+            { "temucraft", legacyTable },
         };
         return commandTable;
     }
